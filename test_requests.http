@@ -1,0 +1,47 @@
+# PageSpeed Service Test Requests
+# Use this file with REST Client extensions in VS Code or similar tools
+
+### Health Check
+GET http://localhost:8080/health
+
+### Test BearConnect.io - Mobile (Simple)
+POST http://localhost:8080/analyze/simple
+Content-Type: application/json
+
+{
+  "url": "https://bearconnect.io",
+  "strategy": "mobile"
+}
+
+### Test BearConnect.io - Desktop (Simple)
+POST http://localhost:8080/analyze/simple
+Content-Type: application/json
+
+{
+  "url": "https://bearconnect.io",
+  "strategy": "desktop"
+}
+
+### Test BearConnect.io - Full Analysis
+POST http://localhost:8080/analyze
+Content-Type: application/json
+
+{
+  "url": "https://bearconnect.io",
+  "strategy": "mobile"
+}
+
+### Quick GET Analysis - BearConnect.io
+GET http://localhost:8080/analyze?url=https://bearconnect.io&strategy=mobile
+
+### Test with Google (Quick)
+GET http://localhost:8080/analyze?url=https://google.com&strategy=desktop
+
+### Test with Groie.io
+POST http://localhost:8080/analyze/simple
+Content-Type: application/json
+
+{
+  "url": "https://groie.io",
+  "strategy": "mobile"
+}

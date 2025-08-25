@@ -1,0 +1,140 @@
+{
+  "info": {
+    "name": "PageSpeed Insights Service",
+    "description": "Collection for testing PageSpeed Insights API service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Analyze Website - Simple (Mobile)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://groie.io\",\n  \"strategy\": \"mobile\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/analyze/simple",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["analyze", "simple"]
+        }
+      }
+    },
+    {
+      "name": "Analyze Website - Simple (Desktop)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://groie.io\",\n  \"strategy\": \"desktop\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/analyze/simple",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["analyze", "simple"]
+        }
+      }
+    },
+    {
+      "name": "Analyze Website - Full Response",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://groie.io\",\n  \"strategy\": \"mobile\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/analyze",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["analyze"]
+        }
+      }
+    },
+    {
+      "name": "Quick Analysis - GET",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/analyze?url=https://groie.io&strategy=mobile",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["analyze"],
+          "query": [
+            {
+              "key": "url",
+              "value": "https://groie.io"
+            },
+            {
+              "key": "strategy",
+              "value": "mobile"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Test with Google.com",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/analyze?url=https://google.com&strategy=desktop",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["analyze"],
+          "query": [
+            {
+              "key": "url",
+              "value": "https://google.com"
+            },
+            {
+              "key": "strategy",
+              "value": "desktop"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
